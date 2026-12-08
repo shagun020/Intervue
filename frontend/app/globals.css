@@ -1,0 +1,336 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   SUPERDESIGN EDITORIAL EARTH-TONE PALETTE
+   ============================================ */
+:root {
+  --ed-black:        #181818;
+  --ed-beige:        #EBDCC4;
+  --ed-sage:         #B6A596;
+  --ed-rust:         #DC9F85;
+  --ed-earth:        #66473B;
+  --ed-umber:        #35211A;
+  --ed-card:         #1F1A17;
+  --ed-card-hover:   #231E1A;
+  --ed-border:       rgba(102,71,59,0.5);
+  --ed-border-solid: #66473B;
+}
+
+@theme {
+  --color-background:                  #181818;
+  --color-foreground:                  #EBDCC4;
+  --color-on-background:               #EBDCC4;
+  --color-on-surface:                  #EBDCC4;
+  --color-on-surface-variant:          #B6A596;
+  --color-surface:                     #181818;
+  --color-surface-container:           #1F1A17;
+  --color-surface-container-high:      #231E1A;
+  --color-surface-container-highest:   #2A221D;
+  --color-surface-variant:             #1F1A17;
+  --color-primary:                     #DC9F85;
+  --color-primary-container:           #66473B;
+  --color-on-primary:                  #181818;
+  --color-on-primary-container:        #EBDCC4;
+  --color-secondary:                   #B6A596;
+  --color-on-secondary:                #181818;
+  --color-outline:                     #66473B;
+  --color-outline-variant:             #35211A;
+  --color-error:                       #e87070;
+  --color-on-error:                    #181818;
+
+  --font-headline:   'Clash Grotesk', sans-serif;
+  --font-body:       'General Sans', sans-serif;
+  --font-manrope:    'General Sans', sans-serif;
+}
+
+/* ============================================
+   SHADCN TOKEN OVERRIDES (dark mode = default)
+   ============================================ */
+:root, .dark {
+  --background:              #181818;
+  --foreground:              #EBDCC4;
+  --card:                    #1F1A17;
+  --card-foreground:         #EBDCC4;
+  --popover:                 #1F1A17;
+  --popover-foreground:      #EBDCC4;
+  --primary:                 #DC9F85;
+  --primary-foreground:      #181818;
+  --secondary:               #231E1A;
+  --secondary-foreground:    #B6A596;
+  --muted:                   #231E1A;
+  --muted-foreground:        #B6A596;
+  --accent:                  #2A221D;
+  --accent-foreground:       #EBDCC4;
+  --destructive:             #e87070;
+  --border:                  rgba(102,71,59,0.4);
+  --input:                   rgba(102,71,59,0.3);
+  --ring:                    #DC9F85;
+  --radius:                  0.25rem;
+
+  --sidebar:                   #181818;
+  --sidebar-foreground:        #EBDCC4;
+  --sidebar-primary:           #DC9F85;
+  --sidebar-primary-foreground:#181818;
+  --sidebar-accent:            #231E1A;
+  --sidebar-accent-foreground: #EBDCC4;
+  --sidebar-border:            rgba(53,33,26,0.6);
+  --sidebar-ring:              #DC9F85;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring:               var(--sidebar-ring);
+  --color-sidebar-border:             var(--sidebar-border);
+  --color-sidebar-accent-foreground:  var(--sidebar-accent-foreground);
+  --color-sidebar-accent:             var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary:            var(--sidebar-primary);
+  --color-sidebar-foreground:         var(--sidebar-foreground);
+  --color-sidebar:                    var(--sidebar);
+  --color-ring:                       var(--ring);
+  --color-input:                      var(--input);
+  --color-border:                     var(--border);
+  --color-destructive:                var(--destructive);
+  --color-accent-foreground:          var(--accent-foreground);
+  --color-accent:                     var(--accent);
+  --color-muted-foreground:           var(--muted-foreground);
+  --color-muted:                      var(--muted);
+  --color-secondary-foreground:       var(--secondary-foreground);
+  --color-secondary:                  var(--secondary);
+  --color-primary-foreground:         var(--primary-foreground);
+  --color-primary:                    var(--primary);
+  --color-popover-foreground:         var(--popover-foreground);
+  --color-popover:                    var(--popover);
+  --color-card-foreground:            var(--card-foreground);
+  --color-card:                       var(--card);
+  --color-foreground:                 var(--foreground);
+  --color-background:                 var(--background);
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  body {
+    background-color: var(--ed-black);
+    font-family: 'General Sans', 'Manrope', sans-serif;
+    color: var(--ed-beige);
+    @apply bg-background text-foreground;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  ::selection {
+    background: var(--ed-rust);
+    color: var(--ed-black);
+  }
+}
+
+/* ============================================
+   EDITORIAL UTILITY CLASSES
+   ============================================ */
+@layer utilities {
+
+  /* Typography */
+  .display-font   { font-family: 'Clash Grotesk', 'Manrope', sans-serif; }
+  .body-font      { font-family: 'General Sans', 'Manrope', sans-serif; }
+
+  /* Noise texture overlay */
+  .noise-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.04;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Divider */
+  .divider-line     { height: 1px; background-color: var(--ed-umber); }
+  .divider-line-mid { height: 1px; background-color: var(--ed-earth); }
+
+  /* Cards */
+  .ed-card {
+    background-color: var(--ed-card);
+    border: 1px solid var(--ed-border);
+    border-radius: 2px;
+  }
+  .ed-card:hover {
+    background-color: var(--ed-card-hover);
+  }
+
+  /* Editorial button */
+  .editorial-btn {
+    background-color: var(--ed-rust);
+    color: var(--ed-black);
+    font-family: 'General Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.625rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: filter 0.2s ease;
+    cursor: pointer;
+  }
+  .editorial-btn:hover:not(:disabled) { filter: brightness(0.88); }
+  .editorial-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .editorial-btn-outline {
+    background: transparent;
+    color: var(--ed-sage);
+    border: 1px solid var(--ed-earth);
+    font-family: 'General Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.625rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: color 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .editorial-btn-outline:hover:not(:disabled) {
+    color: var(--ed-beige);
+    border-color: var(--ed-sage);
+  }
+  .editorial-btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Editorial input */
+  .form-input-editorial {
+    background: transparent;
+    border: 1px solid var(--ed-earth);
+    color: var(--ed-beige);
+    font-family: 'General Sans', sans-serif;
+    outline: none;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .form-input-editorial::placeholder { color: var(--ed-earth); }
+  .form-input-editorial:focus { border-color: var(--ed-rust); }
+
+  /* Rotating badge text */
+  .rotating-text {
+    animation: rotate 12s linear infinite;
+    transform-origin: center;
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Background */
+  .bg-ed-black  { background-color: var(--ed-black); }
+  .bg-ed-card   { background-color: var(--ed-card); }
+  .text-ed-beige  { color: var(--ed-beige); }
+  .text-ed-sage   { color: var(--ed-sage); }
+  .text-ed-rust   { color: var(--ed-rust); }
+  .text-ed-umber  { color: var(--ed-umber); }
+  .border-ed      { border-color: var(--ed-border); }
+  .border-ed-solid{ border-color: var(--ed-earth); }
+
+  /* Legacy compat (keep bg-telemetry-grid from old theme) */
+  .bg-telemetry-grid,
+  .muddy-bg {
+    background-color: #181818;
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  .liquid-glass {
+    background: var(--ed-card);
+    border: 1px solid var(--ed-border);
+  }
+  .ghost-border   { border: 1px solid rgba(102,71,59,0.2); }
+  .ethereal-glow  { box-shadow: 0 0 40px -10px rgba(220,159,133,0.08); }
+  .text-glow      { text-shadow: 0 0 20px rgba(220,159,133,0.3); }
+  .silver-gradient {
+    background: linear-gradient(180deg, rgba(220,159,133,0.06) 0%, rgba(220,159,133,0) 100%);
+  }
+  .radial-sheen {
+    background: radial-gradient(circle at top left, rgba(220,159,133,0.04) 0%, transparent 70%);
+  }
+
+  /* Material Symbols — keep animation */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+  }
+  button:hover .material-symbols-outlined,
+  a:hover .material-symbols-outlined,
+  .group:hover .material-symbols-outlined,
+  .group\/trash:hover .material-symbols-outlined {
+    transform: scale(1.15) rotate(5deg);
+  }
+
+  /* Float bubble animation */
+  @keyframes floatBubble {
+    0%   { transform: translateY(50px) scale(0.8); opacity: 0; filter: blur(4px); }
+    15%  { opacity: 0.8; filter: blur(0px); }
+    85%  { opacity: 0.8; filter: blur(0px); }
+    100% { transform: translateY(-400px) scale(1.1); opacity: 0; filter: blur(4px); }
+  }
+  .animate-float-bubble {
+    animation: floatBubble 15s linear infinite;
+  }
+
+  /* Heading layer effect */
+  .text-layer-container {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .text-layer-container > * { grid-area: 1 / 1; }
+  .headline-outline {
+    -webkit-text-stroke: 1px var(--ed-earth);
+    color: transparent;
+    transform: translate(4px, 4px);
+  }
+}
+/* DASHBOARD UTILITIES — exact Superdesign style */
+.dashboard-card {
+  background-color: #1A1512;
+  border: 1px solid #66473B;
+  border-radius: 4px;
+  padding: 2.5rem;
+  transition: border-color 0.3s ease;
+}
+
+.dashboard-card:hover {
+  border-color: #DC9F85;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 2px;
+  background-color: #35211A;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background-color: #DC9F85;
+  transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Mobile-responsive card padding */
+@media (max-width: 767px) {
+  .dashboard-card-mobile {
+    padding: 1.25rem;
+  }
+  .dashboard-card-mobile.p-0 {
+    padding: 0;
+  }
+}
